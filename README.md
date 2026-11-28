@@ -13,10 +13,13 @@ The portfolio is intended to be readable by people, search engines, assistive te
 | File | Purpose |
 | --- | --- |
 | `index.html` | Complete single-page site: markup, responsive styles, external links, metadata, and structured data. |
+| `privacy.html` | Privacy policy for the portfolio and Taraksh GPT. |
+| `terms.html` | Terms for the portfolio and Taraksh GPT. |
+| `legal.css` | Shared responsive styling for the policy pages. |
 | `favicon.svg` | Scalable brand mark for browsers that support SVG favicons. |
 | `favicon.png` | 48 × 48 PNG favicon fallback for browsers and tools that do not use SVG favicons. |
-| `robots.txt` | Crawler guidance for the published site. Its sitemap URL must be updated after the final Pages URL is known. |
-| `sitemap.xml` | XML sitemap for the single public page. Its URL is a setup placeholder until the Pages address is known. |
+| `robots.txt` | Crawler guidance and sitemap URL for the published site. |
+| `sitemap.xml` | XML sitemap for the home page and policy pages. |
 | `README.md` | Project overview, hosting and search setup, and maintenance guidance. |
 
 Sections such as Projects, Achievements, and About are all part of `index.html`. Their `#projects`, `#achievements`, and `#about` links are in-page navigation anchors, not separate pages; do not add them as separate sitemap entries.
@@ -32,24 +35,17 @@ Sections such as Projects, Achievements, and About are all part of `index.html`.
 
 This static site does not need a GitHub Actions workflow or build command. If the repository uses a custom domain later, configure it through GitHub Pages and use that same domain consistently in the sitemap, canonical link, and Search Console property.
 
-### Set the real public URL before submitting the sitemap
+### Public URL and sitemap
 
-The exact GitHub Pages URL is not known yet. A user-site URL usually looks like `https://USERNAME.github.io/`. A project-site URL usually looks like `https://USERNAME.github.io/REPOSITORY/`. Use the exact URL shown in **Settings → Pages**; do not guess which form applies.
+The current public Pages URL is `https://tarakshchoudhary.github.io/About-me-website/`. The sitemap and robots file use this address. If the Pages URL changes, update the canonical links in the HTML pages, sitemap `<loc>` values, and `Sitemap:` address in `robots.txt` together.
 
-Before submitting the sitemap:
+After publishing, open the home page, both policy pages, `robots.txt`, and `sitemap.xml` at the public URL to confirm they are reachable and contain no placeholders.
 
-1. In `robots.txt`, replace `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/sitemap.xml` with the full address of the deployed `sitemap.xml`.
-2. In `sitemap.xml`, replace `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/` with the exact public home-page URL, including the repository path for a project site. Keep the final slash.
-3. In `index.html`, add a canonical link inside `<head>` after the final URL is confirmed:
+## Privacy policy and Google OAuth verification
 
-   ```html
-   <link rel="canonical" href="https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/">
-   ```
+The privacy and terms pages are linked from the portfolio footer. The privacy policy describes Taraksh GPT’s Google sign-in data, account and chat storage, AI/search providers, retention, and deletion requests. Keep it accurate if the app’s implementation or providers change.
 
-4. Replace the sample URL in the `og:url` metadata with that same public home-page URL.
-5. Commit and push the changes, wait for Pages to redeploy, then open both `https://YOUR-SITE/robots.txt` and `https://YOUR-SITE/sitemap.xml` in a browser to confirm that they are publicly accessible and contain no placeholder values.
-
-Do not submit either template URL to a search engine. The placeholders are deliberately obvious so an unconfigured address is not mistaken for the final site.
+The chatbot is hosted in a separate repository. To satisfy Google’s app verification checks, add visible links to these policy pages from the chatbot’s own homepage and interface, and set the matching URLs in the OAuth consent screen. The current `github.io` address is useful for public hosting but is not a domain you own for Google’s verified-domain requirement. Use a custom domain you control, verify it in Google Search Console (typically with DNS), configure it for GitHub Pages, and use that same verified domain for the app homepage and policy URL. Publishing policy text alone cannot establish domain ownership or complete Google verification.
 
 ## Google Search Console
 
@@ -68,15 +64,15 @@ If Google provides an HTML verification file instead of a meta tag, place that e
 
 ### `robots.txt`
 
-`robots.txt` is a public set of crawl preferences, not access control. The current policy allows general crawlers to access the public site. Its `Sitemap:` directive is a placeholder until the final Pages URL is set. Do not use this file to hide private data; anything deployed to a public GitHub Pages site can be viewed directly.
+`robots.txt` is a public set of crawl preferences, not access control. The current policy allows general crawlers to access the public site and points to its sitemap. Do not use this file to hide private data; anything deployed to a public GitHub Pages site can be viewed directly.
 
 ### `sitemap.xml`
 
-The sitemap lists the single canonical page. A sitemap helps crawlers discover a URL but does not force crawling, indexing, or a particular search result. Keep its `<loc>` value absolute, publicly reachable, and identical to the deployed page URL. Update `<lastmod>` only when the page receives a meaningful content update.
+The sitemap lists the home page and the privacy and terms pages. A sitemap helps crawlers discover a URL but does not force crawling, indexing, or a particular search result. Keep each `<loc>` absolute and publicly reachable. Update `<lastmod>` only when a page receives a meaningful content update.
 
 ### Metadata and structured data
 
-`index.html` provides a page title, description, author, crawler directive, Open Graph and X/Twitter summary metadata, and JSON-LD `Person` structured data. A canonical URL and `og:url` are intentionally left for configuration after the Pages URL is known. There is no social sharing image because the site intentionally has no personal photo or supplied preview image.
+`index.html` provides a page title, description, author, canonical URL, crawler directive, Open Graph and X/Twitter summary metadata, and JSON-LD `Person` structured data. There is no social sharing image because the site intentionally has no personal photo or supplied preview image.
 
 Structured data should describe information that is also visible and accurate on the page. Keep social profile URLs in JSON-LD aligned with the actual profile links. Do not add a location, contact information, age, or other personal details unless Taraksh explicitly asks for them.
 
@@ -111,6 +107,6 @@ Open `index.html` in a browser for a local preview. Before publishing, check:
 - Navigation anchors reach their sections.
 - External links use the intended destinations.
 - The school-name link opens the school website.
-- `robots.txt` and `sitemap.xml` have real URLs and no `YOUR-USERNAME`, `YOUR-REPOSITORY`, or other setup placeholders.
+- `robots.txt` and `sitemap.xml` point to the deployed site and each public page.
 - The deployed canonical URL, sitemap `<loc>`, `robots.txt` sitemap address, and Search Console property all refer to the same site.
 
