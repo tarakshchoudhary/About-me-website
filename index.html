@@ -3,27 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0c12">
-  <meta name="application-name" content="Taraksh Choudhary">
-  <link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="apple-touch-icon" href="./favicon.png">
+  <meta name="theme-color" content="#0c0c0e">
+  <meta name="application-name" content="Taraksh's Creation">
+  <link rel="icon" type="image/png" href="./taraksh-creation-mark.png">
+  <link rel="apple-touch-icon" href="./taraksh-creation-mark.png">
   <link rel="manifest" href="./site.webmanifest">
-  <meta name="description" content="Taraksh Choudhary builds thoughtful tools for the web, including Word Flow and Excel Flow.">
+  <meta name="description" content="Taraksh's Creation builds thoughtful tools for the web, including Slide Flow, Word Flow, Excel Flow, and Taraksh GPT.">
   <meta name="author" content="Taraksh Choudhary">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tarakshchoudhary.github.io/About-me-website/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tarakshchoudhary.github.io/About-me-website/">
-  <meta property="og:title" content="Taraksh Choudhary — Portfolio">
-  <meta property="og:description" content="Explore Taraksh Choudhary’s web projects, achievements, and interests.">
+  <meta property="og:title" content="Taraksh's Creation">
+  <meta property="og:description" content="Explore Taraksh's Creation web projects, achievements, and interests.">
   <meta property="og:image" content="https://tarakshchoudhary.github.io/About-me-website/favicon.png">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Taraksh Choudhary — Portfolio">
-  <meta name="twitter:description" content="Explore Taraksh Choudhary’s web projects, achievements, and interests.">
+  <meta name="twitter:title" content="Taraksh's Creation">
+  <meta name="twitter:description" content="Explore Taraksh's Creation web projects, achievements, and interests.">
   <meta name="twitter:image" content="https://tarakshchoudhary.github.io/About-me-website/favicon.png">
-  <title>Taraksh Choudhary — Portfolio</title>
+  <title>Taraksh's Creation</title>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,21 +38,72 @@
       ]
     }
   </script>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("taraksh-creation-theme");
+      if (["graphite", "moss", "plum"].includes(savedTheme)) {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (error) {
+      console.error("Could not restore the saved color theme.", error);
+    }
+  </script>
   <style>
     :root {
       color-scheme: dark;
-      --paper: #0a0c12;
-      --ink: #f3f5ff;
-      --muted: #a0a8bd;
-      --line: #272d40;
-      --green: #73e8c2;
-      --lime: #d2f879;
-      --orange: #ff9478;
-      --white: #151a26;
-      --purple: #a893ff;
-      --blue: #83baff;
+      --paper: #0c0c0e;
+      --ink: #f3f1ec;
+      --muted: #a9a7a1;
+      --line: #303033;
+      --green: #80d8b6;
+      --lime: #f2d17e;
+      --orange: #f08e78;
+      --white: #19181f;
+      --purple: #ba9dec;
+      --teal: #75c4d2;
+      --surface: #17161c;
+      --surface-raised: #22202a;
+      --glow: rgba(186, 157, 236, .16);
+      --glow-two: rgba(240, 142, 120, .09);
+      --accent-wash: rgba(186, 157, 236, .15);
       --serif: Georgia, "Times New Roman", serif;
       --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    :root[data-theme="moss"] {
+      --paper: #0b100d;
+      --ink: #f0f3ec;
+      --muted: #a5b0a5;
+      --line: #29352d;
+      --green: #a8d89b;
+      --lime: #ebd37f;
+      --orange: #e39b7d;
+      --white: #151d17;
+      --purple: #ce9cbd;
+      --teal: #7eccc0;
+      --surface: #141c16;
+      --surface-raised: #1d281e;
+      --glow: rgba(115, 164, 105, .17);
+      --glow-two: rgba(206, 156, 189, .1);
+      --accent-wash: rgba(168, 216, 155, .14);
+    }
+
+    :root[data-theme="plum"] {
+      --paper: #110d12;
+      --ink: #f5eff4;
+      --muted: #b5a8b4;
+      --line: #3a2b3c;
+      --green: #d2a9ea;
+      --lime: #f0cf87;
+      --orange: #f29a83;
+      --white: #1e1720;
+      --purple: #e4a4c6;
+      --teal: #8acbc0;
+      --surface: #1c151e;
+      --surface-raised: #2a1e2d;
+      --glow: rgba(159, 103, 166, .2);
+      --glow-two: rgba(242, 154, 131, .1);
+      --accent-wash: rgba(210, 169, 234, .14);
     }
 
     * { box-sizing: border-box; }
@@ -63,8 +113,8 @@
     body {
       margin: 0;
       background:
-        radial-gradient(ellipse at 8% 0%, rgba(125, 91, 214, .18), transparent 34rem),
-        radial-gradient(ellipse at 92% 21%, rgba(42, 183, 151, .12), transparent 30rem),
+        radial-gradient(ellipse at 10% 0%, var(--glow), transparent 34rem),
+        radial-gradient(ellipse at 94% 24%, var(--glow-two), transparent 30rem),
         var(--paper);
       color: var(--ink);
       font-family: var(--sans);
@@ -77,6 +127,11 @@
       outline: 3px solid var(--lime);
       outline-offset: 4px;
       border-radius: 2px;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 2px;
     }
 
     .skip-link {
@@ -101,10 +156,12 @@
 
     .topbar {
       position: relative;
-      height: 82px;
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 24px;
+      padding-block: 14px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -120,17 +177,11 @@
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       display: grid;
       place-items: center;
-      border-radius: 50%;
-      background: linear-gradient(145deg, var(--green), var(--purple));
-      color: #0b1115;
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 400;
-      box-shadow: 0 0 25px rgba(115, 232, 194, .18);
+      object-fit: contain;
     }
 
     .nav {
@@ -147,6 +198,79 @@
     }
 
     .nav a:hover { color: var(--green); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .theme-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-label {
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .theme-switcher {
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+    }
+
+    .theme-option {
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 9px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 10px;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .theme-option:hover { color: var(--ink); }
+
+    .theme-option[aria-pressed="true"] {
+      border-color: var(--line);
+      background: var(--surface-raised);
+      color: var(--ink);
+    }
+
+    .theme-dot {
+      width: 9px;
+      height: 9px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 50%;
+    }
+
+    .theme-option[data-theme-option="graphite"] .theme-dot {
+      background: linear-gradient(135deg, #80d8b6 0 34%, #ba9dec 34% 67%, #f08e78 67%);
+    }
+
+    .theme-option[data-theme-option="moss"] .theme-dot {
+      background: linear-gradient(135deg, #a8d89b 0 34%, #ce9cbd 34% 67%, #ebd37f 67%);
+    }
+
+    .theme-option[data-theme-option="plum"] .theme-dot {
+      background: linear-gradient(135deg, #d2a9ea 0 34%, #f29a83 34% 67%, #8acbc0 67%);
+    }
 
     .hero {
       min-height: 590px;
@@ -195,7 +319,7 @@
     h1 span {
       color: var(--green);
       font-style: italic;
-      text-shadow: 0 0 32px rgba(115, 232, 194, .24);
+      text-shadow: 0 0 32px rgba(255, 255, 255, .18);
     }
 
     .hero-copy {
@@ -212,13 +336,13 @@
       display: grid;
       place-items: center;
       overflow: hidden;
-      border: 1px solid rgba(168, 147, 255, .2);
+      border: 1px solid rgba(255, 255, 255, .12);
       border-radius: 28px;
       background:
         linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
-        radial-gradient(ellipse at 68% 28%, rgba(168, 147, 255, .22), transparent 42%),
-        linear-gradient(145deg, #151a28, #101722 68%, #14201f);
+        radial-gradient(ellipse at 68% 28%, var(--accent-wash), transparent 42%),
+        linear-gradient(145deg, var(--surface-raised), var(--surface) 68%, var(--paper));
       background-size: 34px 34px, 34px 34px, auto, auto;
       box-shadow: inset 0 1px rgba(255,255,255,.06), 0 24px 70px rgba(0,0,0,.24);
       isolation: isolate;
@@ -228,7 +352,7 @@
     .hero-visual::after {
       position: absolute;
       z-index: -1;
-      border: 1px solid rgba(115, 232, 194, .18);
+      border: 1px solid rgba(255, 255, 255, .14);
       border-radius: 50%;
       content: "";
     }
@@ -237,13 +361,15 @@
       width: 290px;
       height: 290px;
       transform: translate(35px, 5px);
+      animation: ring-breathe 7s ease-in-out infinite;
     }
 
     .hero-visual::after {
       width: 390px;
       height: 390px;
-      border-color: rgba(168, 147, 255, .12);
+      border-color: rgba(255, 255, 255, .08);
       transform: translate(35px, 5px);
+      animation: ring-breathe 9s ease-in-out -3s infinite;
     }
 
     .visual-orb {
@@ -252,18 +378,23 @@
       height: 12px;
       border-radius: 50%;
       background: var(--orange);
-      box-shadow: 0 0 23px rgba(255, 148, 120, .85);
+      box-shadow: 0 0 23px rgba(255, 255, 255, .4);
     }
 
-    .visual-orb-one { top: 17%; right: 20%; }
+    .visual-orb-one {
+      top: 17%;
+      right: 20%;
+      animation: orb-pulse 4s ease-in-out infinite;
+    }
 
     .visual-orb-two {
       bottom: 17%;
       left: 15%;
       width: 8px;
       height: 8px;
-      background: var(--blue);
-      box-shadow: 0 0 18px rgba(131, 186, 255, .8);
+      background: var(--teal);
+      box-shadow: 0 0 18px rgba(255, 255, 255, .35);
+      animation: orb-pulse 4s ease-in-out -2s infinite;
     }
 
     .visual-window {
@@ -274,7 +405,7 @@
       transform: rotate(-4deg);
       border: 1px solid rgba(255, 255, 255, .12);
       border-radius: 15px;
-      background: linear-gradient(145deg, rgba(33, 40, 58, .96), rgba(19, 25, 38, .96));
+      background: linear-gradient(145deg, var(--surface-raised), var(--surface));
       box-shadow: 0 25px 65px rgba(0, 0, 0, .4), inset 0 1px rgba(255, 255, 255, .08);
       animation: float-card 7s ease-in-out infinite;
     }
@@ -351,19 +482,75 @@
 
     .visual-tools span {
       padding: 7px 9px;
-      border: 1px solid rgba(115, 232, 194, .2);
+      border: 1px solid rgba(255, 255, 255, .16);
       border-radius: 6px;
-      background: rgba(115, 232, 194, .07);
-      color: #b9f8df;
+      background: rgba(255, 255, 255, .05);
+      color: #e1e0da;
       font-size: 9px;
       font-weight: 700;
       letter-spacing: .04em;
+      animation: tool-float 4s ease-in-out infinite;
+    }
+
+    .visual-tools span:nth-child(2) { animation-delay: -1.3s; }
+    .visual-tools span:nth-child(3) { animation-delay: -2.6s; }
+
+    @keyframes ring-breathe {
+      0%, 100% { opacity: .48; transform: translate(35px, 5px) scale(.98); }
+      50% { opacity: .9; transform: translate(35px, 5px) scale(1.03); }
+    }
+
+    @keyframes orb-pulse {
+      0%, 100% { opacity: .62; transform: scale(.85); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+
+    @keyframes tool-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
     }
 
     .visual-tools span:last-child {
-      border-color: rgba(168, 147, 255, .24);
-      background: rgba(168, 147, 255, .09);
-      color: #d3c7ff;
+      border-color: rgba(255, 255, 255, .2);
+      background: rgba(255, 255, 255, .07);
+      color: var(--ink);
+    }
+
+    .visual-tools span:first-child { color: var(--green); }
+    .visual-tools span:nth-child(2) { color: var(--purple); }
+    .visual-tools span:last-child { color: var(--orange); }
+
+    .hero-copy-block,
+    .hero-visual,
+    .section-heading,
+    .toolkit-card,
+    .project-card,
+    .achievement-card,
+    .about-copy {
+      opacity: 0;
+      animation: enter-up .75s cubic-bezier(.2,.75,.25,1) forwards;
+    }
+
+    .hero-visual { animation-delay: .12s; }
+    .hero-copy-block { animation-delay: .04s; }
+
+    .project-card:nth-child(1) { animation-delay: .04s; }
+    .project-card:nth-child(2) { animation-delay: .12s; }
+    .project-card:nth-child(3) { animation-delay: .20s; }
+    .project-card:nth-child(4) { animation-delay: .28s; }
+    .toolkit-card:nth-child(1) { animation-delay: .04s; }
+    .toolkit-card:nth-child(2) { animation-delay: .12s; }
+    .toolkit-card:nth-child(3) { animation-delay: .20s; }
+
+    @keyframes enter-up {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .visual-sticker {
@@ -375,8 +562,8 @@
       transform: rotate(5deg);
       border: 1px solid rgba(255,255,255,.18);
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--purple), #8068ed);
-      color: #fff;
+      background: linear-gradient(135deg, var(--purple), var(--green));
+      color: var(--paper);
       font-size: 11px;
       font-weight: 700;
       box-shadow: 0 12px 30px rgba(0,0,0,.3);
@@ -406,17 +593,17 @@
       border: 1px solid transparent;
       border-radius: 999px;
       background: linear-gradient(110deg, var(--green), var(--lime));
-      color: #10150e;
+      color: var(--paper);
       font-size: 13px;
       font-weight: 600;
       text-decoration: none;
-      box-shadow: 0 8px 28px rgba(115, 232, 194, .18);
+      box-shadow: 0 8px 28px rgba(255, 255, 255, .08);
       transition: box-shadow .2s ease, transform .2s ease;
     }
 
     .button:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 34px rgba(115, 232, 194, .3);
+      box-shadow: 0 12px 34px rgba(255, 255, 255, .14);
     }
 
     .text-link {
@@ -439,8 +626,8 @@
 
     .social-links .text-link:hover {
       transform: translateY(-2px);
-      border-color: rgba(115, 232, 194, .55);
-      background: rgba(115, 232, 194, .08);
+      border-color: rgba(255, 255, 255, .32);
+      background: rgba(255, 255, 255, .07);
       color: var(--green);
     }
 
@@ -455,8 +642,116 @@
 
     .section-rule {
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--purple), var(--green), transparent);
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
       opacity: .7;
+    }
+
+    .toolkit {
+      padding-block: 0 64px;
+    }
+
+    .toolkit-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .toolkit-heading h2 {
+      font-size: clamp(34px, 4vw, 46px);
+    }
+
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .toolkit-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 340px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--surface-raised), var(--surface));
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .toolkit-card:nth-child(1) { --tool-accent: var(--green); }
+    .toolkit-card:nth-child(2) { --tool-accent: var(--purple); }
+    .toolkit-card:nth-child(3) { --tool-accent: var(--orange); }
+
+    .toolkit-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--tool-accent);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .24);
+    }
+
+    .toolkit-art {
+      height: 124px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background:
+        radial-gradient(ellipse at 50% 70%, var(--accent-wash), transparent 68%),
+        var(--paper);
+    }
+
+    .toolkit-art svg {
+      width: 116px;
+      height: 96px;
+      overflow: visible;
+      transition: transform .3s ease;
+    }
+
+    .toolkit-card:hover .toolkit-art svg {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .toolkit-label {
+      margin: 0 0 8px;
+      color: var(--tool-accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .toolkit-card h3 {
+      margin: 0 0 9px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: -.04em;
+    }
+
+    .toolkit-card > p:not(.toolkit-label) {
+      min-height: 70px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .toolkit-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 15px;
+    }
+
+    .toolkit-tags span {
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--white);
+      font-size: 9px;
+      letter-spacing: .02em;
     }
 
     .projects {
@@ -506,7 +801,24 @@
     .project-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
       gap: 18px;
+    }
+
+    .standalone-project {
+      margin-top: 18px;
+    }
+
+    .standalone-project .section-kicker {
+      margin-bottom: 12px;
+    }
+
+    .standalone-project .project-card {
+      min-height: 220px;
+    }
+
+    .standalone-project .project-card p {
+      max-width: 700px;
     }
 
     .project-card {
@@ -517,15 +829,12 @@
       flex-direction: column;
       padding: 27px;
       border: 1px solid rgba(255, 255, 255, .09);
-      border-top: 2px solid var(--green);
+      border-top: 2px solid var(--card-accent, var(--green));
       border-radius: 14px;
-      background: linear-gradient(150deg, #171d2b, #111621 78%);
+      background: linear-gradient(150deg, var(--surface-raised), var(--surface) 78%);
       box-shadow: inset 0 1px rgba(255, 255, 255, .035);
       transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
     }
-
-    .project-card:nth-child(2) { border-top-color: var(--purple); }
-    .project-card:nth-child(3) { border-top-color: var(--orange); }
 
     .project-card::before {
       position: absolute;
@@ -534,23 +843,22 @@
       width: 150px;
       height: 150px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(115, 232, 194, .13), transparent 70%);
+      background: radial-gradient(circle, var(--card-accent, var(--green)), transparent 70%);
+      opacity: .14;
       content: "";
       pointer-events: none;
-    }
-
-    .project-card:nth-child(2)::before {
-      background: radial-gradient(circle, rgba(168, 147, 255, .16), transparent 70%);
-    }
-
-    .project-card:nth-child(3)::before {
-      background: radial-gradient(circle, rgba(255, 148, 120, .13), transparent 70%);
+      transition: transform .35s ease, opacity .35s ease;
     }
 
     .project-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(115, 232, 194, .35);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, .3), 0 0 35px rgba(115, 232, 194, .07);
+      transform: translateY(-7px);
+      border-color: var(--accent-wash);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, .3), 0 0 35px rgba(255, 255, 255, .04);
+    }
+
+    .project-card:hover::before {
+      transform: translate(-12px, 12px) scale(1.25);
+      opacity: .3;
     }
 
     .project-top {
@@ -559,11 +867,28 @@
       justify-content: space-between;
     }
 
-    .project-index {
-      color: var(--muted);
+    .project-card:nth-child(3n + 1) { --card-accent: var(--green); }
+    .project-card:nth-child(3n + 2) { --card-accent: var(--purple); }
+    .project-card:nth-child(3n) { --card-accent: var(--orange); }
+
+    .project-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .05);
+      color: var(--card-accent, var(--green));
       font-family: var(--serif);
-      font-size: 15px;
-      font-style: italic;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .project-card:hover .project-mark {
+      transform: rotate(-7deg) scale(1.08);
+      background: rgba(255, 255, 255, .1);
     }
 
     .project-type {
@@ -611,10 +936,10 @@
 
     .tag {
       padding: 6px 9px;
-      border: 1px solid rgba(115, 232, 194, .14);
+      border: 1px solid rgba(255, 255, 255, .12);
       border-radius: 999px;
-      background: rgba(115, 232, 194, .07);
-      color: #b7efd9;
+      background: rgba(255, 255, 255, .04);
+      color: var(--card-accent, var(--green));
       font-size: 10px;
     }
 
@@ -624,17 +949,17 @@
       flex: 0 0 auto;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(115, 232, 194, .25);
+      border: 1px solid rgba(255, 255, 255, .16);
       border-radius: 50%;
-      background: rgba(115, 232, 194, .07);
-      color: var(--green);
+      background: rgba(255, 255, 255, .05);
+      color: var(--card-accent, var(--green));
       font-size: 18px;
       text-decoration: none;
       transition: color .2s ease, background .2s ease;
     }
 
     .project-link:hover {
-      background: var(--green);
+      background: var(--card-accent, var(--green));
       color: #08130f;
     }
 
@@ -644,11 +969,11 @@
       align-items: start;
       gap: 30px;
       padding: 28px;
-      border: 1px solid rgba(168, 147, 255, .2);
+      border: 1px solid rgba(255, 255, 255, .12);
       border-radius: 14px;
       background:
-        radial-gradient(ellipse at 2% 50%, rgba(168, 147, 255, .12), transparent 36%),
-        linear-gradient(130deg, #191d2c, #121722);
+        radial-gradient(ellipse at 2% 50%, var(--accent-wash), transparent 36%),
+        linear-gradient(130deg, var(--surface-raised), var(--surface));
       box-shadow: inset 0 1px rgba(255, 255, 255, .04);
     }
 
@@ -710,7 +1035,7 @@
       gap: 70px;
       padding-block: 74px 82px;
       border-top: 1px solid var(--line);
-      background: radial-gradient(ellipse at 85% 50%, rgba(42, 183, 151, .07), transparent 45%);
+      background: radial-gradient(ellipse at 85% 50%, rgba(255, 255, 255, .025), transparent 45%);
     }
 
     .about h2 { max-width: 280px; }
@@ -769,7 +1094,18 @@
     @media (max-width: 760px) {
       .wrap { width: min(100% - 40px, 560px); }
 
-      .topbar { height: 70px; }
+      .topbar {
+        flex-wrap: wrap;
+        row-gap: 12px;
+        padding-block: 14px;
+      }
+
+      .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
       .nav { gap: 14px; font-size: 12px; }
 
       .hero {
@@ -783,6 +1119,9 @@
       .hero-visual { min-height: 320px; }
       h1 { font-size: clamp(60px, 14vw, 88px); }
       .section-heading { align-items: start; flex-direction: column; }
+      .toolkit-heading { align-items: start; flex-direction: column; }
+      .toolkit-grid { grid-template-columns: 1fr; }
+      .toolkit-card { min-height: 0; }
       .section-aside { margin-top: -6px; }
       .project-grid { grid-template-columns: 1fr; }
       .project-card { min-height: 300px; }
@@ -793,13 +1132,20 @@
 
     @media (min-width: 761px) and (max-width: 920px) {
       .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolkit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .social-links { grid-template-columns: repeat(2, max-content); }
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 460px) {
       .wrap { width: calc(100% - 32px); }
       .brand { font-size: 13px; }
       .nav { gap: 8px; font-size: 11px; }
+      .theme-label,
+      .theme-name { display: none; }
+      .theme-option { width: 30px; justify-content: center; padding: 0; }
+    }
+
+    @media (max-width: 420px) {
       .nav a[href="#about"] { display: none; }
       .social-links { grid-template-columns: 1fr; }
       .social-links .text-link { width: 100%; }
@@ -817,6 +1163,7 @@
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
   </style>
@@ -824,15 +1171,34 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="wrap topbar">
-    <a class="brand" href="#" aria-label="Taraksh Choudhary, home">
-      <span class="brand-mark" aria-hidden="true">T</span>
-      <span>Taraksh Choudhary</span>
+    <a class="brand" href="#" aria-label="Taraksh's Creation, home">
+      <img class="brand-mark" src="./taraksh-creation-mark.png" alt="" width="40" height="40">
+      <span>Taraksh's Creation</span>
     </a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#projects">Projects</a>
-      <a href="#achievements">Awards</a>
-      <a href="#about">About</a>
-    </nav>
+    <div class="topbar-actions">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Awards</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="theme-picker">
+        <span class="theme-label">Theme</span>
+        <div class="theme-switcher" role="group" aria-label="Choose a color theme">
+          <button class="theme-option" type="button" data-theme-option="graphite" aria-label="Midnight theme" aria-pressed="true">
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span class="theme-name">Midnight</span>
+          </button>
+          <button class="theme-option" type="button" data-theme-option="moss" aria-label="Garden theme" aria-pressed="false">
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span class="theme-name">Garden</span>
+          </button>
+          <button class="theme-option" type="button" data-theme-option="plum" aria-label="Orchid theme" aria-pressed="false">
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span class="theme-name">Orchid</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </header>
 
   <main id="main">
@@ -840,7 +1206,7 @@
       <div class="hero-copy-block">
         <p class="eyebrow">13-year-old web builder</p>
         <h1 id="intro-title">Hello, I’m<br>Taraksh<span>.</span></h1>
-        <p class="hero-copy">I make useful things for the web — from a calmer place to write to a smarter way to work with spreadsheets.</p>
+        <p class="hero-copy">I build thoughtful web tools for writing, spreadsheets, presentations, and the ideas that connect them.</p>
         <div class="hero-actions">
           <a class="button" href="#projects">Explore my projects <span class="arrow" aria-hidden="true">↓</span></a>
         </div>
@@ -853,6 +1219,11 @@
           <a class="text-link" href="https://github.com/tarakshchoudhary" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile @tarakshchoudhary">
             <svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.3c0 .32.22.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
             @tarakshchoudhary
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="https://discord.gg/zXvc387XgG" target="_blank" rel="noopener noreferrer" aria-label="Join the Taraksh's Creation Discord server">
+            <svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.54 5.34A16.7 16.7 0 0 0 15.42 4l-.5 1.03a15.2 15.2 0 0 0-5.84 0L8.58 4a16.7 16.7 0 0 0-4.12 1.34C1.96 9.26 1.3 13.07 1.63 16.83a16.8 16.8 0 0 0 5.08 2.58l1.25-1.7a10.7 10.7 0 0 1-1.98-.96l.49-.38a11.9 11.9 0 0 0 10.06 0l.49.38c-.64.38-1.31.7-1.98.96l1.25 1.7a16.8 16.8 0 0 0 5.08-2.58c.39-4.36-.67-8.13-2.83-11.49ZM8.9 14.28c-1 0-1.82-.91-1.82-2.03s.8-2.03 1.82-2.03 1.84.92 1.82 2.03c0 1.12-.8 2.03-1.82 2.03Zm6.2 0c-1 0-1.82-.91-1.82-2.03s.8-2.03 1.82-2.03 1.84.92 1.82 2.03c0 1.12-.8 2.03-1.82 2.03Z"/></svg>
+            Discord
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -874,6 +1245,7 @@
             <span></span>
           </div>
           <div class="visual-tools">
+            <span>SLIDE FLOW</span>
             <span>WORD FLOW</span>
             <span>EXCEL FLOW</span>
           </div>
@@ -883,21 +1255,101 @@
 
     </section>
 
+      <section class="wrap toolkit" aria-labelledby="toolkit-title">
+        <div class="toolkit-heading">
+          <div>
+            <p class="section-kicker">Inside the workshop</p>
+            <h2 id="toolkit-title">A toolkit for curious minds.</h2>
+          </div>
+          <p class="section-aside">A few ways I like to turn everyday ideas into useful things.</p>
+        </div>
+        <div class="toolkit-grid">
+          <article class="toolkit-card">
+            <div class="toolkit-art">
+              <svg viewBox="0 0 116 96" aria-hidden="true" focusable="false">
+                <rect x="17" y="26" width="57" height="43" rx="7" fill="var(--surface-raised)" stroke="var(--green)" stroke-width="2"/>
+                <rect x="33" y="17" width="62" height="48" rx="7" fill="var(--surface)" stroke="var(--purple)" stroke-width="2"/>
+                <path d="M44 31h34M44 39h24M44 48h39" stroke="var(--lime)" stroke-linecap="round" stroke-width="2"/>
+                <path d="m88 66 3.2 6.4 7.1 1-5.1 5 .9 7-6.1-3.2-6.1 3.2 1.2-7-5.2-5 7.1-1L88 66Z" fill="var(--orange)"/>
+              </svg>
+            </div>
+            <p class="toolkit-label">Create</p>
+            <h3>Give an idea a stage</h3>
+            <p>Bring a story together with editable slide layouts, coordinated themes, and speaker notes.</p>
+            <div class="toolkit-tags" aria-label="Presentation features">
+              <span>Layouts</span><span>Themes</span><span>Present</span>
+            </div>
+          </article>
+
+          <article class="toolkit-card">
+            <div class="toolkit-art">
+              <svg viewBox="0 0 116 96" aria-hidden="true">
+                <rect x="20" y="17" width="76" height="62" rx="7" fill="var(--surface)" stroke="var(--teal)" stroke-width="2"/>
+                <path d="M45 18v60M70 18v60M21 38h74M21 58h74" stroke="var(--muted)" stroke-opacity=".55" stroke-width="1.5"/>
+                <rect x="47" y="40" width="21" height="16" rx="2" fill="var(--purple)" fill-opacity=".72"/>
+                <rect x="72" y="60" width="21" height="16" rx="2" fill="var(--lime)" fill-opacity=".76"/>
+                <path d="m28 68 9-9 7 4 11-13" fill="none" stroke="var(--orange)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <p class="toolkit-label">Organize</p>
+            <h3>Make work flow</h3>
+            <p>Shape documents, work with formulas, and turn spreadsheet data into clear charts.</p>
+            <div class="toolkit-tags" aria-label="Work features">
+              <span>Write</span><span>Calculate</span><span>Visualize</span>
+            </div>
+          </article>
+
+          <article class="toolkit-card">
+            <div class="toolkit-art">
+              <svg viewBox="0 0 116 96" aria-hidden="true">
+                <path d="M26 27h47a9 9 0 0 1 9 9v17a9 9 0 0 1-9 9H55L41 73v-11h-6a9 9 0 0 1-9-9V36a9 9 0 0 1 9-9Z" fill="var(--surface)" stroke="var(--purple)" stroke-width="2"/>
+                <path d="M43 43h22M43 51h14" stroke="var(--teal)" stroke-linecap="round" stroke-width="2"/>
+                <circle cx="81" cy="27" r="11" fill="var(--surface-raised)" stroke="var(--orange)" stroke-width="2"/>
+                <path d="m81 20 2.1 5 5.4.4-4.1 3.5 1.3 5.2-4.7-2.8-4.7 2.8 1.3-5.2-4.1-3.5 5.4-.4L81 20Z" fill="var(--lime)"/>
+              </svg>
+            </div>
+            <p class="toolkit-label">Explore</p>
+            <h3>Let curiosity lead</h3>
+            <p>Use AI helpers for writing, workbook questions, coding, and finding useful information.</p>
+            <div class="toolkit-tags" aria-label="AI features">
+              <span>Ideas</span><span>AI assist</span><span>Search</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
     <div class="wrap section-rule" aria-hidden="true"></div>
 
     <section class="wrap projects" id="projects" aria-labelledby="projects-title">
       <div class="section-heading">
         <div>
           <p class="section-kicker">A few things I’ve made</p>
-          <h2 id="projects-title">Projects</h2>
+          <h2 id="projects-title">Flow Ecosystem</h2>
         </div>
-        <p class="section-aside">Small ideas, built into practical tools you can open right in your browser.</p>
+        <p class="section-aside">Write, calculate, and present—three tools for a smoother flow.</p>
       </div>
 
       <div class="project-grid">
         <article class="project-card">
           <div class="project-top">
-            <span class="project-index">01 / writing</span>
+            <span class="project-mark" aria-hidden="true">S</span>
+            <span class="project-type">Presentation maker</span>
+          </div>
+          <h3>Slide Flow</h3>
+          <p>A calm presentation studio with editable layouts, coordinated themes, slide transitions, speaker notes, autosave, and PowerPoint export.</p>
+          <div class="project-bottom">
+            <div class="tags" aria-label="Features">
+              <span class="tag">Layouts</span>
+              <span class="tag">Themes</span>
+              <span class="tag">Present</span>
+            </div>
+            <a class="project-link" href="https://taraksh9123-droid.github.io/Slide-Flow/" target="_blank" rel="noopener noreferrer" aria-label="Open Slide Flow">↗</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">
+            <span class="project-mark" aria-hidden="true">W</span>
             <span class="project-type">Document editor</span>
           </div>
           <h3>Word Flow</h3>
@@ -914,7 +1366,7 @@
 
         <article class="project-card">
           <div class="project-top">
-            <span class="project-index">02 / numbers</span>
+            <span class="project-mark" aria-hidden="true">X</span>
             <span class="project-type">Spreadsheet</span>
           </div>
           <h3>Excel Flow</h3>
@@ -928,10 +1380,13 @@
             <a class="project-link" href="https://taraksh9123-droid.github.io/Excel-by-Taraksh-/" target="_blank" rel="noopener noreferrer" aria-label="Open Excel Flow">↗</a>
           </div>
         </article>
+      </div>
 
+      <div class="standalone-project">
+        <p class="section-kicker">AI companion</p>
         <article class="project-card">
           <div class="project-top">
-            <span class="project-index">03 / conversation</span>
+            <span class="project-mark" aria-hidden="true">AI</span>
             <span class="project-type">AI assistant</span>
           </div>
           <h3>Taraksh’s Chatbot</h3>
@@ -989,11 +1444,56 @@
   </main>
 
   <footer class="wrap footer">
-    <span>© <span id="year">2026</span> Taraksh Choudhary</span>
+    <span>© <span id="year">2026</span> Taraksh's Creation</span>
     <nav class="footer-links" aria-label="Legal">
       <a href="./privacy.html">Privacy</a>
       <a href="./terms.html">Terms</a>
     </nav>
   </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const themeOptions = document.querySelectorAll("[data-theme-option]");
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeOptions.forEach((option) => {
+        option.setAttribute("aria-pressed", String(option.dataset.themeOption === theme));
+      });
+      themeColorMeta.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--paper").trim());
+
+      try {
+        localStorage.setItem("taraksh-creation-theme", theme);
+      } catch (error) {
+        console.error("Could not save the selected color theme.", error);
+      }
+    }
+
+    themeOptions.forEach((option) => {
+      option.addEventListener("click", () => applyTheme(option.dataset.themeOption));
+    });
+
+    const activeTheme = document.documentElement.dataset.theme || "graphite";
+    themeOptions.forEach((option) => {
+      option.setAttribute("aria-pressed", String(option.dataset.themeOption === activeTheme));
+    });
+    themeColorMeta.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--paper").trim());
+
+    if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll(".project-card").forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${-y * 3}deg) rotateY(${x * 3}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+  </script>
 </body>
 </html>

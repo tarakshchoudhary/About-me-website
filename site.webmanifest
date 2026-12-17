@@ -1,21 +1,16 @@
 {
-  "name": "Taraksh Choudhary",
+  "name": "Taraksh's Creation",
   "short_name": "Taraksh",
-  "description": "Taraksh Choudhary — Portfolio",
+  "description": "Taraksh's Creation — apps and tools",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0a0c12",
-  "theme_color": "#0a0c12",
+  "background_color": "#0c0c0e",
+  "theme_color": "#0c0c0e",
   "icons": [
     {
-      "src": "./favicon.png",
-      "sizes": "48x48",
+      "src": "./taraksh-creation-mark.png",
+      "sizes": "32x32",
       "type": "image/png"
-    },
-    {
-      "src": "./favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
     }
   ]
 }

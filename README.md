@@ -1,10 +1,12 @@
-# Taraksh Choudhary — personal portfolio
+# Taraksh's Creation — personal portfolio
 
-This repository contains the source for Taraksh Choudhary’s personal portfolio. It is a small, static website designed to be hosted directly with GitHub Pages. There is no build step, package manager, server-side code, or runtime dependency.
+This repository contains the source for Taraksh's Creation. It is a small, static website designed to be hosted directly with GitHub Pages. There is no build step, package manager, server-side code, or runtime dependency.
 
 ## What the site is
 
-The site introduces Taraksh and presents selected projects, an achievement, and a short biography. It uses a responsive dark visual theme with CSS-created decoration and inline SVG icons. It does not use a personal photograph.
+The site introduces Taraksh and presents selected projects, an achievement, and a short biography. It uses a responsive dark visual design with Midnight, Garden, and Orchid palettes, CSS-created decoration, and inline SVG icons. It does not use a personal photograph.
+
+Visitors can switch palettes from the header; the selected theme is saved in the current browser.
 
 The portfolio is intended to be readable by people, search engines, assistive technologies, and AI tools that inspect public web pages. Text in the page is the source of truth; decorative graphics are not a substitute for the written descriptions.
 
@@ -16,8 +18,7 @@ The portfolio is intended to be readable by people, search engines, assistive te
 | `privacy.html` | Privacy policy for the portfolio and Taraksh GPT. |
 | `terms.html` | Terms for the portfolio and Taraksh GPT. |
 | `legal.css` | Shared responsive styling for the policy pages. |
-| `favicon.svg` | Scalable brand mark for browsers that support SVG favicons. |
-| `favicon.png` | 48 × 48 PNG favicon fallback for browsers and tools that do not use SVG favicons. |
+| `taraksh-creation-mark.png` | Transparent site logo used in the header, browser favicon, Apple touch icon, and web manifest. |
 | `robots.txt` | Crawler guidance and sitemap URL for the published site. |
 | `sitemap.xml` | XML sitemap for the home page and policy pages. |
 | `README.md` | Project overview, hosting and search setup, and maintenance guidance. |
@@ -78,12 +79,12 @@ Structured data should describe information that is also visible and accurate on
 
 ## Content and links
 
-- **Projects:** Word Flow, Excel Flow, and Taraksh’s Chatbot. Their descriptions and outbound project URLs are maintained in `index.html`.
+- **Projects:** Slide Flow, Word Flow, Excel Flow, and Taraksh’s Chatbot. Their descriptions and outbound project URLs are maintained in `index.html`.
 - **Achievement:** first place in Foot Print — App Designing at the ATHENA Interschool Competition. The Instagram post is the source link; keep its linked description factual.
 - **About:** a short introduction and a link on the school name to the school website.
-- **Social links:** GitHub, X, Instagram, and LinkedIn links, plus a displayed Discord handle.
+- **Social links:** GitHub, X, Instagram, and LinkedIn links, plus the Discord server invite in the home-page hero.
 
-Check any public claim, project destination, and profile link before changing it. The Discord handle is displayed as text, not a clickable profile link.
+Check any public claim, project destination, and profile link before changing it.
 
 ## Notes for AI coding assistants
 
