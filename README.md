@@ -1,12 +1,12 @@
 # Taraksh's Creation — personal portfolio
 
-This repository contains the source for Taraksh's Creation. It is a small, static website designed to be hosted directly with GitHub Pages. There is no build step, package manager, server-side code, or runtime dependency.
+This repository contains the source for Taraksh's Creation. It is a small, static website designed to be hosted directly with GitHub Pages. There is no build step, package manager, or server-side code; the F1 theme loads Three.js on demand.
 
 ## What the site is
 
-The site introduces Taraksh and presents selected projects, an achievement, and a short biography. It uses a responsive dark visual design with Midnight, Garden, and Orchid palettes, CSS-created decoration, and inline SVG icons. It does not use a personal photograph.
+The site introduces Taraksh and presents selected projects, an achievement, and a short biography. It uses a responsive dark visual design with Midnight, Garden, Orchid, and F1 themes, CSS-created decoration, and inline SVG icons. The optional F1 car uses Three.js, loaded from jsDelivr only when that theme is selected. It does not use a personal photograph.
 
-Visitors can switch palettes from the header; the selected theme is saved in the current browser.
+Visitors can switch themes from the header; the selected theme is saved in the current browser. The F1 theme also respects the device's reduced-motion setting.
 
 The portfolio is intended to be readable by people, search engines, assistive technologies, and AI tools that inspect public web pages. Text in the page is the source of truth; decorative graphics are not a substitute for the written descriptions.
 
@@ -34,7 +34,7 @@ Sections such as Projects, Achievements, and About are all part of `index.html`.
 5. Save the settings and wait for GitHub Pages to publish the site.
 6. Open the Pages URL shown in repository settings and check that the home page, navigation, external links, and mobile layout work.
 
-This static site does not need a GitHub Actions workflow or build command. If the repository uses a custom domain later, configure it through GitHub Pages and use that same domain consistently in the sitemap, canonical link, and Search Console property.
+This static site does not need a GitHub Actions workflow or build command. The F1 theme needs an internet connection to load Three.js when selected; the other themes do not load that library. If the repository uses a custom domain later, configure it through GitHub Pages and use that same domain consistently in the sitemap, canonical link, and Search Console property.
 
 ### Public URL and sitemap
 

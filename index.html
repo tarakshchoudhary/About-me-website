@@ -41,7 +41,7 @@
   <script>
     try {
       const savedTheme = localStorage.getItem("taraksh-creation-theme");
-      if (["graphite", "moss", "plum"].includes(savedTheme)) {
+      if (["graphite", "moss", "plum", "f1"].includes(savedTheme)) {
         document.documentElement.dataset.theme = savedTheme;
       }
     } catch (error) {
@@ -106,6 +106,24 @@
       --accent-wash: rgba(210, 169, 234, .14);
     }
 
+    :root[data-theme="f1"] {
+      --paper: #0d0f12;
+      --ink: #f3f4f5;
+      --muted: #a4a8ae;
+      --line: #30343a;
+      --green: #e10600;
+      --lime: #f4f4f4;
+      --orange: #e10600;
+      --white: #171a1f;
+      --purple: #c5c9ce;
+      --teal: #858b92;
+      --surface: #15181d;
+      --surface-raised: #20242a;
+      --glow: rgba(225, 6, 0, .12);
+      --glow-two: rgba(225, 6, 0, .06);
+      --accent-wash: rgba(225, 6, 0, .14);
+    }
+
     * { box-sizing: border-box; }
 
     html { scroll-behavior: smooth; }
@@ -119,6 +137,14 @@
       color: var(--ink);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
+    }
+
+    :root[data-theme="f1"] body {
+      background:
+        radial-gradient(ellipse at 10% 0%, var(--glow), transparent 34rem),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, .014) 0 1px, transparent 1px 5px),
+        var(--paper);
     }
 
     a { color: inherit; }
@@ -272,6 +298,17 @@
       background: linear-gradient(135deg, #d2a9ea 0 34%, #f29a83 34% 67%, #8acbc0 67%);
     }
 
+    .theme-option[data-theme-option="f1"] .theme-dot {
+      background: linear-gradient(135deg, #e10600 0 50%, #171a1f 50%);
+    }
+
+    :root[data-theme="f1"] .project-card,
+    :root[data-theme="f1"] .toolkit-card {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      transition: transform .2s ease;
+    }
+
     .hero {
       min-height: 590px;
       display: grid;
@@ -346,6 +383,39 @@
       background-size: 34px 34px, 34px 34px, auto, auto;
       box-shadow: inset 0 1px rgba(255,255,255,.06), 0 24px 70px rgba(0,0,0,.24);
       isolation: isolate;
+    }
+
+    :root[data-theme="f1"] .hero-visual {
+      background:
+        radial-gradient(ellipse at 50% 60%, var(--accent-wash), transparent 54%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 6px),
+        var(--surface);
+    }
+
+    .f1-car-scene {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: auto;
+      transition: opacity .25s ease;
+    }
+
+    .f1-car-scene canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .f1-car-scene.is-active { opacity: 1; }
+
+    :root[data-theme="f1"] .hero-visual.f1-scene-ready::before,
+    :root[data-theme="f1"] .hero-visual.f1-scene-ready::after,
+    :root[data-theme="f1"] .hero-visual.f1-scene-ready > .visual-orb,
+    :root[data-theme="f1"] .hero-visual.f1-scene-ready > .visual-window,
+    :root[data-theme="f1"] .hero-visual.f1-scene-ready > .visual-sticker {
+      opacity: 0;
     }
 
     .hero-visual::before,
@@ -1196,6 +1266,10 @@
             <span class="theme-dot" aria-hidden="true"></span>
             <span class="theme-name">Orchid</span>
           </button>
+          <button class="theme-option" type="button" data-theme-option="f1" aria-label="F1 theme" aria-pressed="false">
+            <span class="theme-dot" aria-hidden="true"></span>
+            <span class="theme-name">F1</span>
+          </button>
         </div>
       </div>
     </div>
@@ -1229,6 +1303,7 @@
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
+        <div class="f1-car-scene"></div>
         <span class="visual-orb visual-orb-one"></span>
         <span class="visual-orb visual-orb-two"></span>
         <div class="visual-window">
@@ -1455,6 +1530,153 @@
 
     const themeOptions = document.querySelectorAll("[data-theme-option]");
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    const f1SceneHost = document.querySelector(".f1-car-scene");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let threeModulePromise;
+    let f1SceneCleanup;
+    let f1SceneRequest = 0;
+
+    function stopF1Scene() {
+      f1SceneRequest += 1;
+      if (f1SceneCleanup) {
+        f1SceneCleanup();
+        f1SceneCleanup = null;
+      }
+    }
+
+    async function startF1Scene() {
+      if (f1SceneCleanup) {
+        f1SceneCleanup();
+        f1SceneCleanup = null;
+      }
+      const request = ++f1SceneRequest;
+      try {
+        threeModulePromise = threeModulePromise || import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+        const THREE = await threeModulePromise;
+        if (request !== f1SceneRequest || document.documentElement.dataset.theme !== "f1") return;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+        camera.position.set(4.5, 3.2, 6.5);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+        renderer.setSize(f1SceneHost.clientWidth, f1SceneHost.clientHeight);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        f1SceneHost.replaceChildren(renderer.domElement);
+        f1SceneHost.classList.add("is-active");
+        f1SceneHost.parentElement.classList.add("f1-scene-ready");
+
+        scene.add(new THREE.AmbientLight(0xffffff, 1.35));
+        const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+        keyLight.position.set(3, 5, 4);
+        scene.add(keyLight);
+        const redLight = new THREE.PointLight(0xe10600, 18, 12);
+        redLight.position.set(-3, 2, -2);
+        scene.add(redLight);
+
+        const car = new THREE.Group();
+        scene.add(car);
+        const redMaterial = new THREE.MeshStandardMaterial({ color: 0xe10600, metalness: 0.55, roughness: 0.34, flatShading: true });
+        const carbonMaterial = new THREE.MeshStandardMaterial({ color: 0x171a1f, metalness: 0.35, roughness: 0.58, flatShading: true });
+        const tireMaterial = new THREE.MeshStandardMaterial({ color: 0x090a0c, roughness: 0.88, flatShading: true });
+        const cockpitMaterial = new THREE.MeshStandardMaterial({ color: 0x101419, metalness: 0.65, roughness: 0.24, flatShading: true });
+        const addPart = (geometry, material, position, rotation) => {
+          const part = new THREE.Mesh(geometry, material);
+          part.position.set(...position);
+          if (rotation) part.rotation.set(...rotation);
+          car.add(part);
+          return part;
+        };
+
+        addPart(new THREE.BoxGeometry(3.1, 0.28, 0.88), carbonMaterial, [0, -0.02, 0]);
+        addPart(new THREE.BoxGeometry(1.7, 0.34, 0.72), redMaterial, [-0.12, 0.2, 0]);
+        addPart(new THREE.ConeGeometry(0.38, 1.85, 5), redMaterial, [1.53, 0.02, 0], [0, 0, -Math.PI / 2]);
+        addPart(new THREE.BoxGeometry(0.75, 0.1, 1.72), carbonMaterial, [2.28, -0.04, 0]);
+        addPart(new THREE.BoxGeometry(0.72, 0.12, 1.92), redMaterial, [-1.76, 0.12, 0]);
+        addPart(new THREE.BoxGeometry(0.12, 0.48, 0.12), carbonMaterial, [-1.78, 0.38, 0]);
+        addPart(new THREE.BoxGeometry(0.78, 0.12, 0.12), carbonMaterial, [-1.78, 0.62, 0]);
+        addPart(new THREE.SphereGeometry(0.38, 6, 4), cockpitMaterial, [0.18, 0.42, 0]);
+
+        const haloPath = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.15, 0.4, -0.5),
+          new THREE.Vector3(-0.05, 0.78, -0.4),
+          new THREE.Vector3(0.28, 0.88, 0),
+          new THREE.Vector3(-0.05, 0.78, 0.4),
+          new THREE.Vector3(-0.15, 0.4, 0.5)
+        ]);
+        addPart(new THREE.TubeGeometry(haloPath, 12, 0.035, 5, false), redMaterial, [0, 0, 0]);
+
+        const wheels = [];
+        for (const x of [-1.08, 1.12]) {
+          for (const z of [-0.72, 0.72]) {
+            const wheel = addPart(new THREE.CylinderGeometry(0.42, 0.42, 0.25, 8), tireMaterial, [x, -0.12, z], [Math.PI / 2, 0, 0]);
+            wheels.push(wheel);
+            addPart(new THREE.CylinderGeometry(0.19, 0.19, 0.265, 8), redMaterial, [x, -0.12, z], [Math.PI / 2, 0, 0]);
+          }
+        }
+
+        let frame;
+        let lastFrameTime = 0;
+        let pointerHandler;
+        const resize = () => {
+          const width = f1SceneHost.clientWidth;
+          const height = f1SceneHost.clientHeight;
+          if (!width || !height) return;
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+          renderer.setSize(width, height);
+          renderer.render(scene, camera);
+        };
+        const resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(f1SceneHost);
+        resize();
+
+        if (!reducedMotion.matches) {
+          pointerHandler = (event) => {
+            const bounds = f1SceneHost.getBoundingClientRect();
+            car.rotation.y = ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.55;
+            car.rotation.z = -((event.clientY - bounds.top) / bounds.height - 0.5) * 0.18;
+            renderer.render(scene, camera);
+          };
+          f1SceneHost.addEventListener("pointermove", pointerHandler);
+        }
+
+        const renderFrame = (time) => {
+          frame = window.requestAnimationFrame(renderFrame);
+          const delta = Math.min((time - lastFrameTime) / 1000, 0.05);
+          lastFrameTime = time;
+          if (!reducedMotion.matches) {
+            wheels.forEach((wheel) => { wheel.rotation.y += delta * 3; });
+            car.rotation.y += delta * 0.12;
+          }
+          renderer.render(scene, camera);
+        };
+        if (reducedMotion.matches) {
+          renderer.render(scene, camera);
+        } else {
+          frame = window.requestAnimationFrame(renderFrame);
+        }
+
+        f1SceneCleanup = () => {
+          window.cancelAnimationFrame(frame);
+          resizeObserver.disconnect();
+          if (pointerHandler) f1SceneHost.removeEventListener("pointermove", pointerHandler);
+          car.traverse((part) => {
+            if (part.geometry) part.geometry.dispose();
+          });
+          [redMaterial, carbonMaterial, tireMaterial, cockpitMaterial].forEach((material) => material.dispose());
+          renderer.dispose();
+          renderer.forceContextLoss();
+          f1SceneHost.classList.remove("is-active");
+          f1SceneHost.parentElement.classList.remove("f1-scene-ready");
+          f1SceneHost.replaceChildren();
+        };
+      } catch (error) {
+        console.error("Could not load or render the F1 theme car.", error);
+      }
+    }
 
     function applyTheme(theme) {
       document.documentElement.dataset.theme = theme;
@@ -1462,6 +1684,11 @@
         option.setAttribute("aria-pressed", String(option.dataset.themeOption === theme));
       });
       themeColorMeta.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--paper").trim());
+      if (theme === "f1") {
+        startF1Scene();
+      } else {
+        stopF1Scene();
+      }
 
       try {
         localStorage.setItem("taraksh-creation-theme", theme);
@@ -1479,14 +1706,16 @@
       option.setAttribute("aria-pressed", String(option.dataset.themeOption === activeTheme));
     });
     themeColorMeta.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--paper").trim());
+    if (activeTheme === "f1") startF1Scene();
 
-    if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.querySelectorAll(".project-card").forEach((card) => {
+    if (window.matchMedia("(pointer: fine)").matches && !reducedMotion.matches) {
+      document.querySelectorAll(".project-card, .toolkit-card").forEach((card) => {
         card.addEventListener("pointermove", (event) => {
+          if (card.classList.contains("toolkit-card") && document.documentElement.dataset.theme !== "f1") return;
           const rect = card.getBoundingClientRect();
           const x = (event.clientX - rect.left) / rect.width - 0.5;
           const y = (event.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(900px) rotateX(${-y * 3}deg) rotateY(${x * 3}deg) translateY(-4px)`;
+          card.style.transform = `perspective(1000px) rotateX(${-y * 3}deg) rotateY(${x * 3}deg) translateY(-4px)`;
         });
 
         card.addEventListener("pointerleave", () => {
