@@ -1331,7 +1331,7 @@
       height: 0;
     }
 
-    .f1-cursor__ring::before {
+    .f1-cursor__ring-shape {
       position: absolute;
       top: 0;
       left: 0;
@@ -1340,10 +1340,14 @@
       border: 1px solid rgba(225, 6, 0, .8);
       border-radius: 50%;
       box-shadow: 0 0 9px rgba(225, 6, 0, .2), inset 0 0 7px rgba(225, 6, 0, .12);
-      content: "";
       margin: -14px 0 0 -14px;
-      transform: scale(var(--ring-scale, 1));
+      transform: scale(1);
       transition: transform .2s ease, background-color .2s ease;
+    }
+
+    .f1-cursor__ring-shape.is-expanded {
+      transform: scale(1.5);
+      background: rgba(225, 6, 0, .08);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1358,7 +1362,7 @@
         transition-duration: .01ms !important;
       }
 
-      .f1-cursor__ring::before {
+      .f1-cursor__ring-shape {
         transition-duration: .01ms !important;
       }
     }
@@ -1368,7 +1372,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="f1-cursor" aria-hidden="true">
     <span class="f1-cursor__dot"></span>
-    <span class="f1-cursor__ring"></span>
+    <span class="f1-cursor__ring"><span class="f1-cursor__ring-shape"></span></span>
   </div>
   <header class="wrap topbar">
     <a class="brand" href="#" aria-label="Taraksh's Creation, home">
@@ -1692,6 +1696,7 @@
       const cursor = document.querySelector(".f1-cursor");
       const cursorDot = cursor.querySelector(".f1-cursor__dot");
       const cursorRing = cursor.querySelector(".f1-cursor__ring");
+      const cursorRingShape = cursor.querySelector(".f1-cursor__ring-shape");
       let pointerX = window.innerWidth / 2;
       let pointerY = window.innerHeight / 2;
       let ringX = pointerX;
@@ -1737,7 +1742,7 @@
         cursor.classList.add("is-visible");
         const isHovering = event.target instanceof Element && Boolean(event.target.closest("a, button, [role='button']"));
         cursor.classList.toggle("is-hovering", isHovering);
-        cursorRing.style.setProperty("--ring-scale", isHovering ? "1.5" : "1");
+        cursorRingShape.classList.toggle("is-expanded", isHovering);
 
         if (!hasPointerMoved) {
           hasPointerMoved = true;
@@ -1754,7 +1759,7 @@
       const onPointerOut = (event) => {
         if (event.relatedTarget === null) {
           cursor.classList.remove("is-visible", "is-hovering");
-          cursorRing.style.setProperty("--ring-scale", "1");
+          cursorRingShape.classList.remove("is-expanded");
         }
       };
 
@@ -1776,9 +1781,9 @@
         reducedMotion.removeEventListener("change", onMotionChange);
         window.cancelAnimationFrame(animationFrame);
         cursor.classList.remove("is-visible", "is-hovering");
+        cursorRingShape.classList.remove("is-expanded");
         cursorDot.style.transform = "";
         cursorRing.style.transform = "";
-        cursorRing.style.removeProperty("--ring-scale");
       };
     }
 
