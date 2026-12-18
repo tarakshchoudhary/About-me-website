@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c0c0e">
+  <meta name="theme-color" content="#0d0f12">
   <meta name="application-name" content="Taraksh's Creation">
-  <link rel="icon" type="image/png" href="./taraksh-creation-mark.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./taraksh-creation-mark.png">
   <link rel="manifest" href="./site.webmanifest">
   <meta name="description" content="Taraksh's Creation builds thoughtful tools for the web, including Slide Flow, Word Flow, Excel Flow, and Taraksh GPT.">
@@ -39,6 +39,7 @@
     }
   </script>
   <script>
+    document.documentElement.dataset.theme = "f1";
     try {
       const savedTheme = localStorage.getItem("taraksh-creation-theme");
       if (["graphite", "moss", "plum", "f1"].includes(savedTheme)) {
@@ -208,6 +209,10 @@
       display: grid;
       place-items: center;
       object-fit: contain;
+    }
+
+    :root[data-theme="f1"] .brand-mark {
+      filter: brightness(0) saturate(100%) invert(13%) sepia(99%) saturate(7455%) hue-rotate(356deg) brightness(91%) contrast(118%) drop-shadow(0 0 5px rgba(225, 6, 0, .45));
     }
 
     .nav {
@@ -395,17 +400,64 @@
     .f1-car-scene {
       position: absolute;
       z-index: 2;
-      inset: 0;
+      inset: 12px;
       overflow: hidden;
       opacity: 0;
-      pointer-events: auto;
+      perspective: 760px;
+      border: 1px solid rgba(225, 6, 0, .42);
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 50% 88%, rgba(225, 6, 0, .12), transparent 56%),
+        radial-gradient(ellipse at 50% 42%, #171a1f 0%, #0d0f12 72%);
+      box-shadow: inset 0 0 34px rgba(225, 6, 0, .09), 0 0 24px rgba(225, 6, 0, .16);
+      pointer-events: none;
       transition: opacity .25s ease;
     }
 
-    .f1-car-scene canvas {
+    .f1-car-scene::before,
+    .f1-car-scene::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+    }
+
+    .f1-car-scene::before {
+      z-index: 0;
+      left: 50%;
+      bottom: 8%;
+      width: min(76%, 430px);
+      height: 20%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(225, 6, 0, .58), rgba(225, 6, 0, .16) 43%, transparent 72%);
+      filter: blur(13px);
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    .f1-car-scene::after {
+      z-index: 0;
+      left: -18%;
+      bottom: -34%;
+      width: 136%;
+      height: 66%;
+      background-image:
+        linear-gradient(rgba(225, 6, 0, .22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(225, 6, 0, .2) 1px, transparent 1px);
+      background-size: 100% 24px, 42px 100%;
+      opacity: .48;
+      transform: rotateX(68deg);
+      transform-origin: center top;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 76%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 32%, #000 76%, transparent 100%);
+    }
+
+    .f1-car-scene model-viewer {
+      position: relative;
+      z-index: 1;
       display: block;
       width: 100%;
       height: 100%;
+      background-color: transparent;
+      pointer-events: none;
     }
 
     .f1-car-scene.is-active { opacity: 1; }
@@ -1210,6 +1262,7 @@
       .wrap { width: calc(100% - 32px); }
       .brand { font-size: 13px; }
       .nav { gap: 8px; font-size: 11px; }
+      .f1-car-scene { inset: 8px; }
       .theme-label,
       .theme-name { display: none; }
       .theme-option { width: 30px; justify-content: center; padding: 0; }
@@ -1228,6 +1281,71 @@
       .footer { align-items: start; flex-direction: column; }
     }
 
+    @media (hover: hover) and (pointer: fine) {
+      :root[data-theme="f1"] body,
+      :root[data-theme="f1"] body * {
+        cursor: none !important;
+      }
+
+      :root[data-theme="f1"] .f1-cursor {
+        display: block;
+      }
+    }
+
+    .f1-cursor {
+      position: fixed;
+      z-index: 9999;
+      top: 0;
+      left: 0;
+      display: none;
+      width: 0;
+      height: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease;
+    }
+
+    .f1-cursor.is-visible { opacity: 1; }
+
+    .f1-cursor__dot,
+    .f1-cursor__ring {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      border-radius: 50%;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    .f1-cursor__dot {
+      width: 7px;
+      height: 7px;
+      margin: -3.5px 0 0 -3.5px;
+      background: #e10600;
+      box-shadow: 0 0 10px rgba(225, 6, 0, .95);
+    }
+
+    .f1-cursor__ring {
+      width: 0;
+      height: 0;
+    }
+
+    .f1-cursor__ring::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(225, 6, 0, .8);
+      border-radius: 50%;
+      box-shadow: 0 0 9px rgba(225, 6, 0, .2), inset 0 0 7px rgba(225, 6, 0, .12);
+      content: "";
+      margin: -14px 0 0 -14px;
+      transform: scale(var(--ring-scale, 1));
+      transition: transform .2s ease, background-color .2s ease;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -1235,11 +1353,23 @@
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
       }
+
+      .f1-cursor {
+        transition-duration: .01ms !important;
+      }
+
+      .f1-cursor__ring::before {
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="f1-cursor" aria-hidden="true">
+    <span class="f1-cursor__dot"></span>
+    <span class="f1-cursor__ring"></span>
+  </div>
   <header class="wrap topbar">
     <a class="brand" href="#" aria-label="Taraksh's Creation, home">
       <img class="brand-mark" src="./taraksh-creation-mark.png" alt="" width="40" height="40">
@@ -1254,7 +1384,7 @@
       <div class="theme-picker">
         <span class="theme-label">Theme</span>
         <div class="theme-switcher" role="group" aria-label="Choose a color theme">
-          <button class="theme-option" type="button" data-theme-option="graphite" aria-label="Midnight theme" aria-pressed="true">
+          <button class="theme-option" type="button" data-theme-option="graphite" aria-label="Midnight theme" aria-pressed="false">
             <span class="theme-dot" aria-hidden="true"></span>
             <span class="theme-name">Midnight</span>
           </button>
@@ -1266,7 +1396,7 @@
             <span class="theme-dot" aria-hidden="true"></span>
             <span class="theme-name">Orchid</span>
           </button>
-          <button class="theme-option" type="button" data-theme-option="f1" aria-label="F1 theme" aria-pressed="false">
+          <button class="theme-option" type="button" data-theme-option="f1" aria-label="F1 theme" aria-pressed="true">
             <span class="theme-dot" aria-hidden="true"></span>
             <span class="theme-name">F1</span>
           </button>
@@ -1532,9 +1662,125 @@
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     const f1SceneHost = document.querySelector(".f1-car-scene");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let threeModulePromise;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let modelViewerScriptPromise;
     let f1SceneCleanup;
     let f1SceneRequest = 0;
+
+    function loadModelViewer() {
+      if (customElements.get("model-viewer")) return Promise.resolve();
+      if (!modelViewerScriptPromise) {
+        modelViewerScriptPromise = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.type = "module";
+          script.src = "https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js";
+          script.addEventListener("load", resolve, { once: true });
+          script.addEventListener("error", () => {
+            modelViewerScriptPromise = null;
+            script.remove();
+            reject(new Error("Could not load the model-viewer component."));
+          }, { once: true });
+          document.head.append(script);
+        });
+      }
+      return modelViewerScriptPromise.then(() => customElements.whenDefined("model-viewer"));
+    }
+
+    function startF1PointerEffects(modelViewer) {
+      if (!finePointer.matches) return () => {};
+
+      const cursor = document.querySelector(".f1-cursor");
+      const cursorDot = cursor.querySelector(".f1-cursor__dot");
+      const cursorRing = cursor.querySelector(".f1-cursor__ring");
+      let pointerX = window.innerWidth / 2;
+      let pointerY = window.innerHeight / 2;
+      let ringX = pointerX;
+      let ringY = pointerY;
+      let targetAzimuth = 0;
+      let targetElevation = 75;
+      let azimuth = targetAzimuth;
+      let elevation = targetElevation;
+      let animationFrame = 0;
+      let hasPointerMoved = false;
+
+      const renderPointerEffects = () => {
+        animationFrame = 0;
+        ringX += (pointerX - ringX) * 0.2;
+        ringY += (pointerY - ringY) * 0.2;
+        azimuth += (targetAzimuth - azimuth) * 0.16;
+        elevation += (targetElevation - elevation) * 0.16;
+        cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        modelViewer.setAttribute("camera-orbit", `${azimuth.toFixed(2)}deg ${elevation.toFixed(2)}deg auto`);
+
+        const ringSettled = Math.abs(pointerX - ringX) < 0.1 && Math.abs(pointerY - ringY) < 0.1;
+        const orbitSettled = Math.abs(targetAzimuth - azimuth) < 0.1 && Math.abs(targetElevation - elevation) < 0.1;
+        if (!reducedMotion.matches && (!ringSettled || !orbitSettled)) {
+          animationFrame = window.requestAnimationFrame(renderPointerEffects);
+        }
+      };
+
+      const renderImmediately = () => {
+        ringX = pointerX;
+        ringY = pointerY;
+        azimuth = targetAzimuth;
+        elevation = targetElevation;
+        cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        modelViewer.setAttribute("camera-orbit", `${azimuth.toFixed(2)}deg ${elevation.toFixed(2)}deg auto`);
+      };
+
+      const onPointerMove = (event) => {
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        targetAzimuth = (pointerX / Math.max(window.innerWidth, 1) - 0.5) * 80;
+        targetElevation = 87 - pointerY / Math.max(window.innerHeight, 1) * 24;
+        cursorDot.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
+        cursor.classList.add("is-visible");
+        const isHovering = event.target instanceof Element && Boolean(event.target.closest("a, button, [role='button']"));
+        cursor.classList.toggle("is-hovering", isHovering);
+        cursorRing.style.setProperty("--ring-scale", isHovering ? "1.5" : "1");
+
+        if (!hasPointerMoved) {
+          hasPointerMoved = true;
+          ringX = pointerX;
+          ringY = pointerY;
+        }
+        if (reducedMotion.matches) {
+          renderImmediately();
+        } else if (!animationFrame) {
+          animationFrame = window.requestAnimationFrame(renderPointerEffects);
+        }
+      };
+
+      const onPointerOut = (event) => {
+        if (event.relatedTarget === null) {
+          cursor.classList.remove("is-visible", "is-hovering");
+          cursorRing.style.setProperty("--ring-scale", "1");
+        }
+      };
+
+      const onMotionChange = (event) => {
+        if (event.matches) {
+          window.cancelAnimationFrame(animationFrame);
+          animationFrame = 0;
+          renderImmediately();
+        }
+      };
+
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      window.addEventListener("pointerout", onPointerOut);
+      reducedMotion.addEventListener("change", onMotionChange);
+
+      return () => {
+        window.removeEventListener("pointermove", onPointerMove);
+        window.removeEventListener("pointerout", onPointerOut);
+        reducedMotion.removeEventListener("change", onMotionChange);
+        window.cancelAnimationFrame(animationFrame);
+        cursor.classList.remove("is-visible", "is-hovering");
+        cursorDot.style.transform = "";
+        cursorRing.style.transform = "";
+        cursorRing.style.removeProperty("--ring-scale");
+      };
+    }
 
     function stopF1Scene() {
       f1SceneRequest += 1;
@@ -1551,124 +1797,25 @@
       }
       const request = ++f1SceneRequest;
       try {
-        threeModulePromise = threeModulePromise || import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-        const THREE = await threeModulePromise;
+        await loadModelViewer();
         if (request !== f1SceneRequest || document.documentElement.dataset.theme !== "f1") return;
 
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-        camera.position.set(4.5, 3.2, 6.5);
-        camera.lookAt(0, 0, 0);
-
-        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-        renderer.setSize(f1SceneHost.clientWidth, f1SceneHost.clientHeight);
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        f1SceneHost.replaceChildren(renderer.domElement);
+        const modelViewer = document.createElement("model-viewer");
+        modelViewer.setAttribute("src", "./formal_1_low_poly.glb");
+        modelViewer.setAttribute("loading", "lazy");
+        modelViewer.setAttribute("camera-controls", "");
+        modelViewer.setAttribute("disable-zoom", "");
+        modelViewer.setAttribute("shadow-intensity", "1");
+        modelViewer.setAttribute("exposure", "1.1");
+        modelViewer.setAttribute("camera-orbit", "0deg 75deg auto");
+        modelViewer.style.backgroundColor = "transparent";
+        f1SceneHost.replaceChildren(modelViewer);
         f1SceneHost.classList.add("is-active");
         f1SceneHost.parentElement.classList.add("f1-scene-ready");
-
-        scene.add(new THREE.AmbientLight(0xffffff, 1.35));
-        const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-        keyLight.position.set(3, 5, 4);
-        scene.add(keyLight);
-        const redLight = new THREE.PointLight(0xe10600, 18, 12);
-        redLight.position.set(-3, 2, -2);
-        scene.add(redLight);
-
-        const car = new THREE.Group();
-        scene.add(car);
-        const redMaterial = new THREE.MeshStandardMaterial({ color: 0xe10600, metalness: 0.55, roughness: 0.34, flatShading: true });
-        const carbonMaterial = new THREE.MeshStandardMaterial({ color: 0x171a1f, metalness: 0.35, roughness: 0.58, flatShading: true });
-        const tireMaterial = new THREE.MeshStandardMaterial({ color: 0x090a0c, roughness: 0.88, flatShading: true });
-        const cockpitMaterial = new THREE.MeshStandardMaterial({ color: 0x101419, metalness: 0.65, roughness: 0.24, flatShading: true });
-        const addPart = (geometry, material, position, rotation) => {
-          const part = new THREE.Mesh(geometry, material);
-          part.position.set(...position);
-          if (rotation) part.rotation.set(...rotation);
-          car.add(part);
-          return part;
-        };
-
-        addPart(new THREE.BoxGeometry(3.1, 0.28, 0.88), carbonMaterial, [0, -0.02, 0]);
-        addPart(new THREE.BoxGeometry(1.7, 0.34, 0.72), redMaterial, [-0.12, 0.2, 0]);
-        addPart(new THREE.ConeGeometry(0.38, 1.85, 5), redMaterial, [1.53, 0.02, 0], [0, 0, -Math.PI / 2]);
-        addPart(new THREE.BoxGeometry(0.75, 0.1, 1.72), carbonMaterial, [2.28, -0.04, 0]);
-        addPart(new THREE.BoxGeometry(0.72, 0.12, 1.92), redMaterial, [-1.76, 0.12, 0]);
-        addPart(new THREE.BoxGeometry(0.12, 0.48, 0.12), carbonMaterial, [-1.78, 0.38, 0]);
-        addPart(new THREE.BoxGeometry(0.78, 0.12, 0.12), carbonMaterial, [-1.78, 0.62, 0]);
-        addPart(new THREE.SphereGeometry(0.38, 6, 4), cockpitMaterial, [0.18, 0.42, 0]);
-
-        const haloPath = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(-0.15, 0.4, -0.5),
-          new THREE.Vector3(-0.05, 0.78, -0.4),
-          new THREE.Vector3(0.28, 0.88, 0),
-          new THREE.Vector3(-0.05, 0.78, 0.4),
-          new THREE.Vector3(-0.15, 0.4, 0.5)
-        ]);
-        addPart(new THREE.TubeGeometry(haloPath, 12, 0.035, 5, false), redMaterial, [0, 0, 0]);
-
-        const wheels = [];
-        for (const x of [-1.08, 1.12]) {
-          for (const z of [-0.72, 0.72]) {
-            const wheel = addPart(new THREE.CylinderGeometry(0.42, 0.42, 0.25, 8), tireMaterial, [x, -0.12, z], [Math.PI / 2, 0, 0]);
-            wheels.push(wheel);
-            addPart(new THREE.CylinderGeometry(0.19, 0.19, 0.265, 8), redMaterial, [x, -0.12, z], [Math.PI / 2, 0, 0]);
-          }
-        }
-
-        let frame;
-        let lastFrameTime = 0;
-        let pointerHandler;
-        const resize = () => {
-          const width = f1SceneHost.clientWidth;
-          const height = f1SceneHost.clientHeight;
-          if (!width || !height) return;
-          camera.aspect = width / height;
-          camera.updateProjectionMatrix();
-          renderer.setSize(width, height);
-          renderer.render(scene, camera);
-        };
-        const resizeObserver = new ResizeObserver(resize);
-        resizeObserver.observe(f1SceneHost);
-        resize();
-
-        if (!reducedMotion.matches) {
-          pointerHandler = (event) => {
-            const bounds = f1SceneHost.getBoundingClientRect();
-            car.rotation.y = ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.55;
-            car.rotation.z = -((event.clientY - bounds.top) / bounds.height - 0.5) * 0.18;
-            renderer.render(scene, camera);
-          };
-          f1SceneHost.addEventListener("pointermove", pointerHandler);
-        }
-
-        const renderFrame = (time) => {
-          frame = window.requestAnimationFrame(renderFrame);
-          const delta = Math.min((time - lastFrameTime) / 1000, 0.05);
-          lastFrameTime = time;
-          if (!reducedMotion.matches) {
-            wheels.forEach((wheel) => { wheel.rotation.y += delta * 3; });
-            car.rotation.y += delta * 0.12;
-          }
-          renderer.render(scene, camera);
-        };
-        if (reducedMotion.matches) {
-          renderer.render(scene, camera);
-        } else {
-          frame = window.requestAnimationFrame(renderFrame);
-        }
+        const stopPointerEffects = startF1PointerEffects(modelViewer);
 
         f1SceneCleanup = () => {
-          window.cancelAnimationFrame(frame);
-          resizeObserver.disconnect();
-          if (pointerHandler) f1SceneHost.removeEventListener("pointermove", pointerHandler);
-          car.traverse((part) => {
-            if (part.geometry) part.geometry.dispose();
-          });
-          [redMaterial, carbonMaterial, tireMaterial, cockpitMaterial].forEach((material) => material.dispose());
-          renderer.dispose();
-          renderer.forceContextLoss();
+          stopPointerEffects();
           f1SceneHost.classList.remove("is-active");
           f1SceneHost.parentElement.classList.remove("f1-scene-ready");
           f1SceneHost.replaceChildren();
@@ -1701,7 +1848,7 @@
       option.addEventListener("click", () => applyTheme(option.dataset.themeOption));
     });
 
-    const activeTheme = document.documentElement.dataset.theme || "graphite";
+    const activeTheme = document.documentElement.dataset.theme || "f1";
     themeOptions.forEach((option) => {
       option.setAttribute("aria-pressed", String(option.dataset.themeOption === activeTheme));
     });

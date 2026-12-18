@@ -1,10 +1,10 @@
 # Taraksh's Creation — personal portfolio
 
-This repository contains the source for Taraksh's Creation. It is a small, static website designed to be hosted directly with GitHub Pages. There is no build step, package manager, or server-side code; the F1 theme loads Three.js on demand.
+This repository contains the source for Taraksh's Creation. It is a small, static website designed to be hosted directly with GitHub Pages. There is no build step, package manager, or server-side code; the F1 theme loads Google's `<model-viewer>` component on demand to display the local F1 car model.
 
 ## What the site is
 
-The site introduces Taraksh and presents selected projects, an achievement, and a short biography. It uses a responsive dark visual design with Midnight, Garden, Orchid, and F1 themes, CSS-created decoration, and inline SVG icons. The optional F1 car uses Three.js, loaded from jsDelivr only when that theme is selected. It does not use a personal photograph.
+The site introduces Taraksh and presents selected projects, an achievement, and a short biography. It uses a responsive dark visual design with Midnight, Garden, Orchid, and F1 themes, CSS-created decoration, and inline SVG icons. F1 is the default when no theme has been saved. Its optional car model uses Google's `<model-viewer>`, loaded only when that theme is selected, with a CSS pit-lane stage and pointer-driven camera. F1 also uses a desktop-only custom cursor; both effects respect reduced-motion preferences. It does not use a personal photograph.
 
 Visitors can switch themes from the header; the selected theme is saved in the current browser. The F1 theme also respects the device's reduced-motion setting.
 
@@ -18,7 +18,9 @@ The portfolio is intended to be readable by people, search engines, assistive te
 | `privacy.html` | Privacy policy for the portfolio and Taraksh GPT. |
 | `terms.html` | Terms for the portfolio and Taraksh GPT. |
 | `legal.css` | Shared responsive styling for the policy pages. |
-| `taraksh-creation-mark.png` | Transparent site logo used in the header, browser favicon, Apple touch icon, and web manifest. |
+| `taraksh-creation-mark.png` | Transparent site logo used in the header, Apple touch icon, and web manifest. |
+| `favicon.svg` | Racing-red cube favicon used in the browser tab. |
+| `formal_1_low_poly.glb` | Local 3D car model displayed in the F1 theme. |
 | `robots.txt` | Crawler guidance and sitemap URL for the published site. |
 | `sitemap.xml` | XML sitemap for the home page and policy pages. |
 | `README.md` | Project overview, hosting and search setup, and maintenance guidance. |
@@ -34,7 +36,7 @@ Sections such as Projects, Achievements, and About are all part of `index.html`.
 5. Save the settings and wait for GitHub Pages to publish the site.
 6. Open the Pages URL shown in repository settings and check that the home page, navigation, external links, and mobile layout work.
 
-This static site does not need a GitHub Actions workflow or build command. The F1 theme needs an internet connection to load Three.js when selected; the other themes do not load that library. If the repository uses a custom domain later, configure it through GitHub Pages and use that same domain consistently in the sitemap, canonical link, and Search Console property.
+This static site does not need a GitHub Actions workflow or build command. The F1 theme needs an internet connection to load Google's `<model-viewer>` component when selected; the car model itself is stored in this repository. The other themes do not load that component. If the repository uses a custom domain later, configure it through GitHub Pages and use that same domain consistently in the sitemap, canonical link, and Search Console property.
 
 ### Public URL and sitemap
 
